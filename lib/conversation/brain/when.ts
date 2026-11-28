@@ -293,6 +293,9 @@ function nextWithDay(today: Temporal.PlainDate, day: number, month: number | nul
   return null;
 }
 
+/** What follows an ordinal when the caller picks an offer: "the first one", "the second option". */
+const PICK_WORDS: ReadonlySet<string> = new Set(["one", "ones", "option", "slot", "time", "choice", "offer"]);
+
 /** A day of the month at token i: digits, Spanish number words or an English ordinal (1–31). */
 function dayNumberAt(toks: readonly Tok[], i: number): { value: number; len: number } | null {
   const t = w(toks, i);
@@ -402,6 +405,8 @@ function dayAt(toks: readonly Tok[], i: number, today: Temporal.PlainDate): Hit<
   if (dn) {
     const mo = monthAfter(toks, k + dn.len);
     const isOrdinal = ordinalAt(toks, k) !== null && !/^\d+$/.test(w(toks, k));
+    // "the first one", "the second option": picking one of the Receptionist's offers, not the 1st or the 2nd.
+    if (isOrdinal && !mo && PICK_WORDS.has(w(toks, k + dn.len))) return null;
     if (!cued && !mo && !isOrdinal) return null;
     const date = nextWithDay(today, dn.value, mo?.month ?? null);
     if (date) return { start: i, end: mo ? mo.end : k + dn.len, value: date };

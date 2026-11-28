@@ -43,3 +43,18 @@ describe("everyday talk, no API token", () => {
       expect(await hear(lang, said)).toMatch(heard);
     });
 });
+
+describe("picking one of the offered times", () => {
+  it('"the first one" is a pick, not the first of the month (found recording the English demo call)', async () => {
+    const h = coreHarness({ shops: [shop], now: SAT_1930, model: { generate: async () => "{}" } });
+    Object.assign(h.deps.config, { brainOnly: true });
+    const c = new CoreCaller(h.deps, shop, "en");
+    await c.start();
+    const offer = await c.say("Hi, I'd like a women's haircut on Thursday at nine in the evening.");
+    expect(offer.reply).toMatch(/already closed|work for you|suit/i);
+    const picked = await c.say("Yes, the first one is fine.");
+    expect(picked.reply).not.toMatch(/Tuesday|already closed/i);
+    expect(picked.reply).toMatch(/name/i);
+  });
+});
+
