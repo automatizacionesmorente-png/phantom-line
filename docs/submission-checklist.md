@@ -25,7 +25,7 @@ Status: DONE (evidence in the repo or checked), OPEN (can be done in the repo), 
 | Testing instructions in the form: demo URL, PIN 198000, "best in Chrome" | DONE (text) | `docs/submission.md`, "Testing instructions for judges". OWNER: paste them into the form |
 | Salon system on the live demo | OPEN | Migration `0009_salon` is not applied to Neon and the branch is not deployed (plan task 18, needs the owner's OK in chat). Until then the live demo does not show the new tabs |
 | Demo data in a known state before judging | OWNER | Run `npm run demo:reset -- --allow-remote` against Neon just before submitting (it touches the live database) |
-| Tests green | DONE | 2537 tests in 237 files, all passing (`npx vitest run`, 25 Nov, branch `salon-system`). CI in `.github/workflows/ci.yml` |
+| Tests green | DONE | 3152 tests in 244 files, all passing (`npx vitest run`, 28 Nov, `main`). CI in `.github/workflows/ci.yml` |
 | Submission freeze: tag `kiroween-submission` and the Vercel deployment pinned to it (BACKLOG 10) | OPEN | No tag exists. After the last deploy: tag the deployed commit, and check README, video and write-up describe it. The tag and the push are the owner's call |
 
 ## Written material
@@ -66,3 +66,19 @@ Status: DONE (evidence in the repo or checked), OPEN (can be done in the repo), 
 4. Publish the #KiroweenHackathon26 social post (update `docs/social-post.md` first).
 5. Run `npm run demo:reset -- --allow-remote`, tag the final commit, keep the demo alive until 29 Jan 2027.
 6. Fill the Devpost form, including the student and startup fields, and submit before the deadline.
+
+## Bonus prizes and rubric (reviewed 28 Nov 2026 against kiroween.devpost.com/rules)
+
+| Item | Status | Evidence / what is left |
+|---|---|---|
+| Bonus Blog Prize: public blog about Kiro that says it is written for Kiroween 2026, published in the period | OWNER | Draft in `docs/blog-kiro.md`. Publish and paste the URL in the form |
+| Social Blitz: post with `#KiroweenHackathon26` at the very beginning | OWNER | Both texts in `docs/social-post.md` now start with the hashtag. Publish during the period and paste the URL |
+| English for all materials, or an English translation | DONE | README, form text, video voice-over (`docs/voice-over.md`) and on-screen text are English; the UI is Spanish/English by design |
+| Video under 3 minutes, public on YouTube, no copyrighted music | OWNER | Script is 2:52; music is original (`musica-original.wav`). Upload as public |
+| Criterion Potential Impact | DONE | `docs/impact.md`, `/startup`, sourced numbers |
+| Criterion Technological Implementation | DONE, honest limit | IDE and CLI, steering, specs, hooks, builder agent, MCP (failed, not claimed), mutation-proven properties. Web and Crew were not used and the docs do not claim them |
+| Criterion Design | DONE | Four-tab owner app, ivory and gold machine, demo with a real month |
+| Criterion Innovation | DONE | Resurrection of the answering machine; model proposes, code decides; Universal_FAQ and brain-only mode |
+| Criterion Presentation | OWNER | Video, live calls in ES and EN recorded by the owner |
+| Risk: "insufficient use of Kiro" (rules, Project Requirements) | RISK, disclosed | Kiro built the core until credits ran out on 17 Nov; Claude wrote the rest and says so in README, `NOTAS-KIRO.md` and `docs/submission.md` |
+

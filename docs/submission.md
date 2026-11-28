@@ -35,7 +35,7 @@ A hair salon owner has scissors in one hand and the other hand on a customer. Th
 
 ## How we built it
 
-Next.js 16, TypeScript strict, Tailwind 4, Gemini via `@google/genai` (server only), Postgres on Neon with Drizzle, `temporal-polyfill`, and Vitest with fast-check and PGlite. All free tiers. **2537 tests in 237 files, all passing.**
+Next.js 16, TypeScript strict, Tailwind 4, Gemini via `@google/genai` (server only), Postgres on Neon with Drizzle, `temporal-polyfill`, and Vitest with fast-check and PGlite. All free tiers. **3152 tests in 244 files, all passing.**
 
 ### Kiro, 5 to 16 Nov 2026 (IDE and CLI)
 
@@ -56,6 +56,7 @@ Kiro's 4,000 hackathon credits were used up on 17 Nov. The remaining work was wr
 - BACKLOG 2, 26, 27, 28: the "Try it in 30 seconds" guide, browser-language machine, route titles, real 404 (`6de4fed`).
 - BACKLOG 19-25: QA fixes (`f087657`, `e5b2d77`) and the English cut aliases (`545e2a2`).
 - The **salon system** (commits `3c59a94` to `11ef12b`, spec in `.kiro/specs/salon-system/`): the four-tab owner app described above.
+- The **Universal_FAQ** (`lib/conversation/brain/universalFaq.ts`, commit `3715f83`): 26 everyday entries in Spanish and English answered by code (who are you, a joke, off-topic questions, compliments, "say that again"), complaints routed to the owner, and `PHANTOM_BRAIN_ONLY=1`, which never calls the model. Not Kiro's work.
 - These submission documents.
 
 **Disclosure of pre-existing ideas.** The ideas come from the Nece-sites team's earlier private salon app (from 25 Oct 2026, before the hackathon). No code was copied from it; everything was rewritten in this repository during the submission period. The salon-system spec is organised the Kiro way (requirements, design, tasks) but it was implemented by Claude, because Kiro's credits had run out.
