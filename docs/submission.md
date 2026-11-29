@@ -35,7 +35,7 @@ A hair salon owner has scissors in one hand and the other hand on a customer. Th
 
 ## How we built it
 
-Next.js 16, TypeScript strict, Tailwind 4, Gemini via `@google/genai` (server only), Postgres on Neon with Drizzle, `temporal-polyfill`, and Vitest with fast-check and PGlite. All free tiers. **3152 tests in 244 files, all passing.**
+Next.js 16, TypeScript strict, Tailwind 4, Gemini via `@google/genai` (server only), Postgres on Neon with Drizzle, `temporal-polyfill`, and Vitest with fast-check and PGlite. All free tiers. **3153 tests in 244 files, all passing.**
 
 ### Kiro, 5 to 16 Nov 2026 (IDE and CLI)
 

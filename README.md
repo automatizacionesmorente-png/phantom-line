@@ -100,7 +100,7 @@ Needs Node.js 20.19 or newer, a free [Neon](https://neon.tech) Postgres database
    npm run dev
    ```
 
-Tests run without a database or network (PGlite and a fake model). Current run: **3152 tests in 244 files, all passing**.
+Tests run without a database or network (PGlite and a fake model). Current run: **3153 tests in 244 files, all passing**.
 
 ```bash
 npx vitest run
