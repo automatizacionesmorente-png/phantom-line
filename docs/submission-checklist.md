@@ -23,8 +23,8 @@ Status: DONE (evidence in the repo or checked), OPEN (can be done in the repo), 
 | Live demo reachable | DONE | https://phantom-line-nine.vercel.app and `/startup` answered HTTP 200 on 23 Nov |
 | Free access for judges until 29 Jan 2027 | OPEN | Free tiers only (Vercel, Neon, Gemini). Keep the project, database and API key alive until then; BACKLOG 8 (daily health check) and 9 (judge-proof quota) are not built |
 | Testing instructions in the form: demo URL, PIN 198000, "best in Chrome" | DONE (text) | `docs/submission.md`, "Testing instructions for judges". OWNER: paste them into the form |
-| Salon system on the live demo | OPEN | Migration `0009_salon` is not applied to Neon and the branch is not deployed (plan task 18, needs the owner's OK in chat). Until then the live demo does not show the new tabs |
-| Demo data in a known state before judging | OWNER | Run `npm run demo:reset -- --allow-remote` against Neon just before submitting (it touches the live database) |
+| Salon system on the live demo | DONE | Migration `0009_salon` applied to Neon and deployed on 28 Nov 2026 (commit 1b40882, `phantom-line-nine.vercel.app`); four tabs checked in the browser (Hoy, Clientes, Mi negocio, Ajustes) |
+| Demo data in a known state before judging | OWNER | Done on 28 Nov. Run `npm run demo:reset -- --allow-remote` again just before submitting and just before recording (it touches the live database and logs the browser out, so enter the public demo PIN again) |
 | Tests green | DONE | 3153 tests in 244 files, all passing (`npx vitest run`, 28 Nov, `main`). CI in `.github/workflows/ci.yml` |
 | Submission freeze: tag `kiroween-submission` and the Vercel deployment pinned to it (BACKLOG 10) | OPEN | No tag exists. After the last deploy: tag the deployed commit, and check README, video and write-up describe it. The tag and the push are the owner's call |
 
