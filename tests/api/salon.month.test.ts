@@ -170,6 +170,8 @@ describe("GET month", () => {
   it("reports the takings, expenses, change on last month, workers, services and the receptionist", async () => {
     const a = await addBooking(t, REAL, { start: "2026-11-05T08:00:00Z", resourceId: "chair-1" });
     const b = await addBooking(t, REAL, { start: "2026-11-06T08:00:00Z", resourceId: "chair-2", phone: "+34600000002" });
+    // Created by the DB default (now): pin the creation inside November so the test does not depend on today's date.
+    await t.pg.query("UPDATE bookings SET created_at = '2026-11-05T10:00:00Z' WHERE id = ANY($1)", [[a, b]]);
     await addPayment(REAL, "2026-11-05T09:00:00Z", 1800, { bookingId: a, productCents: 300 });
     await addPayment(REAL, "2026-11-06T09:00:00Z", 1500, { bookingId: b });
     await addPayment(REAL, "2026-11-07T09:00:00Z", 700, { productCents: 700 });
